@@ -43,20 +43,20 @@
     <section class="boards" aria-label="Next Luas departures">
       <article class="board" id="dawson">
         <div class="board-head"><div><h2 class="stop-name">Dawson</h2><div class="direction">Green Line · southbound</div></div><div class="destination"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 2v11m-4-4 4 4 4-4"/></svg>Out of town</div></div>
-        <div class="departures" data-state="loading"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><div class="board-foot"><span>Journey estimate: ~18 min</span><span class="updated">Updating…</span></div>
+        <div class="departures" data-state="loading"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><div class="board-foot"><span>Journey estimate: ~25 min</span><span class="updated">Updating…</span></div>
       </article>
       <article class="board" id="dundrum">
         <div class="board-head"><div><h2 class="stop-name">Dundrum</h2><div class="direction">Green Line · northbound</div></div><div class="destination"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 14V3m4 4L8 3 4 7"/></svg>Towards town</div></div>
-        <div class="departures" data-state="loading"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><div class="board-foot"><span>Journey estimate: ~18 min</span><span class="updated">Updating…</span></div>
+        <div class="departures" data-state="loading"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><div class="board-foot"><span>Journey estimate: ~25 min</span><span class="updated">Updating…</span></div>
       </article>
     </section>
-    <p class="note">Luas forecasts via <a href="https://irishmcp.ie/mcp/luas-realtime" target="_blank" rel="noreferrer">IrishMCP</a> · destination estimates use the <a href="https://www.transportforireland.ie/transitData/PT_Data.html" target="_blank" rel="noreferrer">TFI timetable</a> (~18 min journey; actual times can vary) · refreshes every 30 seconds <button class="refresh" id="refresh" aria-label="Refresh times"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 5V2m0 3h-3M3.3 6A5 5 0 0 1 12 4l1 1M3 11v3m0-3h3m6.7-1A5 5 0 0 1 4 12l-1-1"/></svg>Refresh now</button></p>
+    <p class="note">Luas forecasts via <a href="https://irishmcp.ie/mcp/luas-realtime" target="_blank" rel="noreferrer">IrishMCP</a> · destination estimates add ~25 min to the departure time; actual journey times vary · refreshes every 30 seconds <button class="refresh" id="refresh" aria-label="Refresh times"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 5V2m0 3h-3M3.3 6A5 5 0 0 1 12 4l1 1M3 11v3m0-3h3m6.7-1A5 5 0 0 1 4 12l-1-1"/></svg>Refresh now</button></p>
   </main>
 <script>
   const FEED = 'https://luas-forecasts.irishmcp.ie/mcp';
   const boards = [
-    {id:'dawson', stop:'DAW', direction:'Outbound', stopName:'Dawson', destinationStop:'Dundrum', tripMins:18},
-    {id:'dundrum', stop:'DUN', direction:'Inbound', stopName:'Dundrum', destinationStop:'Dawson', tripMins:18}
+    {id:'dawson', stop:'DAW', direction:'Outbound', stopName:'Dawson', destinationStop:'Dundrum', tripMins:25},
+    {id:'dundrum', stop:'DUN', direction:'Inbound', stopName:'Dundrum', destinationStop:'Dawson', tripMins:25}
   ];
   function minsFromDue(value) {
     const v=(value||'').trim().toUpperCase();
