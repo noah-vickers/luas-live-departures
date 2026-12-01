@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#073b35" />
+  <title>Green Line · Live departures</title>
+  <style>
+    :root{color-scheme:light;--ink:#172a27;--muted:#6d7c78;--line:#e4ebe8;--green:#006b55;--mint:#eaf5ef;--paper:#f5f7f4;--white:#fff}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+    .shell{max-width:980px;margin:0 auto;padding:36px 24px 48px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:44px}.brand{display:flex;align-items:center;gap:11px;font-size:14px;font-weight:750;letter-spacing:.02em}.mark{width:34px;height:34px;background:var(--green);border-radius:11px;display:grid;place-items:center;color:white}.mark svg{width:19px}.live{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:#20a477;box-shadow:0 0 0 4px #20a4771d}.hero{margin:0 auto 34px;text-align:center}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:10px;font-weight:750;color:var(--green);margin-bottom:13px}.hero h1{font-size:clamp(30px,5vw,47px);line-height:1.04;letter-spacing:-.05em;margin:0 0 11px}.hero p{margin:0;color:var(--muted);font-size:14px}.boards{display:grid;grid-template-columns:1fr 1fr;gap:16px}.board{background:var(--white);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 8px 28px #163c3010}.board-head{padding:21px 23px 18px;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--line)}.stop-name{font-size:21px;font-weight:750;letter-spacing:-.035em;margin:0 0 5px}.direction{font-size:12px;color:var(--muted)}.destination{display:flex;align-items:center;gap:7px;background:var(--mint);color:var(--green);font-size:11px;font-weight:700;padding:8px 10px;border-radius:99px;white-space:nowrap}.destination svg{width:13px;height:13px}.departures{padding:4px 23px}.departure{display:grid;grid-template-columns:68px 1fr auto;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}.departure:last-child{border-bottom:0}.mins{font-size:23px;line-height:1;font-weight:750;letter-spacing:-.045em;font-variant-numeric:tabular-nums}.mins small{font-size:10px;letter-spacing:0;color:var(--muted);font-weight:600;margin-left:3px}.bar{height:5px;border-radius:5px;background:#edf1ee;margin-top:6px;overflow:hidden}.bar span{display:block;height:100%;border-radius:5px;background:#35a982}.dest{font-size:13px;font-weight:650}.sub{color:var(--muted);font-size:11px;margin-top:4px}.clock{font-size:12px;font-weight:650;font-variant-numeric:tabular-nums;color:#4f625c}.board-foot{padding:12px 23px;background:#fafcfb;border-top:1px solid var(--line);font-size:10px;color:var(--muted);display:flex;justify-content:space-between}.empty{height:206px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:13px;padding:20px}.empty strong{display:block;color:var(--ink);font-size:14px;margin-bottom:5px}.skeleton{height:36px;background:linear-gradient(90deg,#f1f4f2 25%,#e8eeea 50%,#f1f4f2 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;border-radius:8px;margin:17px 0}@keyframes shimmer{to{background-position:-200% 0}}.note{text-align:center;color:var(--muted);font-size:11px;margin:20px 0 0}.note a{color:var(--green);text-decoration:none}.refresh{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--green);font:inherit;font-weight:700;cursor:pointer;padding:0 0 0 5px}.refresh svg{width:12px}.refresh.spin svg{animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+    @media(max-width:640px){.shell{padding:22px 14px 36px}.topbar{margin-bottom:37px}.hero{margin-bottom:25px}.boards{grid-template-columns:1fr;gap:13px}.board-head{padding:18px 19px 16px}.departures{padding:3px 19px}.board-foot{padding:11px 19px}.departure{padding:10px 0}.mins{font-size:22px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h10l2 4v9a2 2 0 0 1-2 2h-1l2 3M7 3 5 7v9a2 2 0 0 0 2 2h1l-2 3m-1-8h14M8 7h8"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg></span>GREEN LINE</div>
+      <div class="live"><span class="dot"></span><span id="live-label">Connecting to live times</span></div>
+    </header>
+    <section class="hero"><div class="eyebrow">Live departures</div><h1>Green Line departures</h1><p>Southbound from Dawson · Northbound from Dundrum</p></section>
+    <section class="boards" aria-label="Next Luas departures">
+      <article class="board" id="dawson">
+        <div class="board-head"><div><h2 class="stop-name">Dawson</h2><div class="direction">Green Line · southbound</div></div><div class="destination"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 2v11m-4-4 4 4 4-4"/></svg>Out of town</div></div>
+        <div class="departures" data-state="loading"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><div class="board-foot"><span>To Stillorgan · Brides Glen</span><span class="updated">Updating…</span></div>
+      </article>
+      <article class="board" id="dundrum">
+        <div class="board-head"><div><h2 class="stop-name">Dundrum</h2><div class="direction">Green Line · northbound</div></div><div class="destination"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 14V3m4 4L8 3 4 7"/></svg>Towards town</div></div>
+        <div class="departures" data-state="loading"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><div class="board-foot"><span>To Broombridge</span><span class="updated">Updating…</span></div>
+      </article>
+    </section>
+    <p class="note">Luas forecasts via <a href="https://irishmcp.ie/mcp/luas-realtime" target="_blank" rel="noreferrer">IrishMCP</a> · refreshes every 30 seconds <button class="refresh" id="refresh" aria-label="Refresh times"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 5V2m0 3h-3M3.3 6A5 5 0 0 1 12 4l1 1M3 11v3m0-3h3m6.7-1A5 5 0 0 1 4 12l-1-1"/></svg>Refresh now</button></p>
+  </main>
+<script>
+  const FEED = 'https://luas-forecasts.irishmcp.ie/mcp';
+  const boards = [
+    {id:'dawson', stop:'DAW', direction:'Outbound'},
+    {id:'dundrum', stop:'DUN', direction:'Inbound'}
+  ];
+  function minsFromDue(value) {
+    const v=(value||'').trim().toUpperCase();
+    if(v==='DUE') return 0;
+    const m=v.match(/\d+/); return m ? Number(m[0]) : null;
+  }
+  function timeLabel(n) {
+    if(n===0) return 'Due';
+    if(n===1) return '1 min';
+    return `${n} mins`;
+  }
+  function extractDepartures(text, direction) {
+    const marker=`→ ${direction}:`;
+    const start=text.indexOf(marker);
+    if(start<0) throw new Error(`No ${direction.toLowerCase()} forecasts returned`);
+    const section=text.slice(start+marker.length).split(/\n\s*→ /,1)[0];
+    return section.split('\n').map(line=>{
+      const m=line.match(/^\s*(DUE|\d+)\s*(?:mins?)?\s*→\s*(.+?)\s*$/i);
+      if(!m) return null;
+      return {mins:minsFromDue(m[1]),destination:m[2],due:m[1]};
+    }).filter(Boolean).slice(0,6);
+  }
+  function render(board, items) {
+    const root=document.querySelector(`#${board.id} .departures`);
+    if(!items.length){root.innerHTML='<div class="empty"><div><strong>No departures available</strong>Check again shortly.</div></div>';return;}
+    const max=Math.max(1,...items.map(x=>x.mins));
+    root.innerHTML=items.map((x,i)=>`<div class="departure"><div><div class="mins">${timeLabel(x.mins)}<small>${x.mins===0?'':'away'}</small></div><div class="bar"><span style="width:${Math.max(9,100-x.mins/max*72)}%;opacity:${1-i*.14}"></span></div></div><div><div class="dest">${escapeHtml(x.destination)}</div><div class="sub">${board.id==='dawson'?'Southbound':'Northbound'} service</div></div><div class="clock">${x.due.toUpperCase()==='DUE'?'Now':`${x.mins} min`}</div></div>`).join('');
+  }
+  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  async function loadBoard(board) {
+    const res=await fetch(FEED,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},cache:'no-store',body:JSON.stringify({jsonrpc:'2.0',id:Date.now(),method:'tools/call',params:{name:'get_stop_forecast',arguments:{stop:board.stop}}})});
+    if(!res.ok) throw new Error(`Forecast unavailable (${res.status})`);
+    const payload=await res.json();
+    if(payload.error) throw new Error(payload.error.message||'Forecast request failed');
+    const text=payload.result?.content?.find(item=>item.type==='text')?.text;
+    if(!text) throw new Error('Forecast response was empty');
+    render(board,extractDepartures(text,board.direction));
+    document.querySelector(`#${board.id} .updated`).textContent=`Updated ${new Date().toLocaleTimeString('en-IE',{hour:'2-digit',minute:'2-digit'})}`;
+  }
+  async function refresh() {
+    const button=document.querySelector('#refresh');button.classList.add('spin');
+    const results=await Promise.allSettled(boards.map(loadBoard));
+    const failed=results.some(x=>x.status==='rejected');
+    document.querySelector('#live-label').textContent=failed?'Live feed unavailable':'Live times';
+    if(failed) boards.forEach((b,i)=>{if(results[i].status==='rejected'){const root=document.querySelector(`#${b.id} .departures`);root.innerHTML='<div class="empty"><div><strong>Times could not load</strong>Please try again in a moment.</div></div>';document.querySelector(`#${b.id} .updated`).textContent='Waiting to reconnect';}});
+    button.classList.remove('spin');
+  }
+  document.querySelector('#refresh').addEventListener('click',refresh);
+  refresh();setInterval(refresh,30000);
+</script>
+</body>
+</html>
