@@ -14,6 +14,8 @@
     .shell{max-width:980px;margin:0 auto;padding:36px 24px 48px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:44px}.brand{display:flex;align-items:center;gap:11px;font-size:14px;font-weight:750;letter-spacing:.02em}.mark{width:34px;height:34px;background:var(--green);border-radius:11px;display:grid;place-items:center;color:white}.mark svg{width:19px}.live{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:#20a477;box-shadow:0 0 0 4px #20a4771d}.hero{margin:0 auto 34px;text-align:center}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:10px;font-weight:750;color:var(--green);margin-bottom:13px}.hero h1{font-size:clamp(30px,5vw,47px);line-height:1.04;letter-spacing:-.05em;margin:0 0 11px}.hero p{margin:0;color:var(--muted);font-size:14px}.boards{display:grid;grid-template-columns:1fr 1fr;gap:16px}.board{background:var(--white);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 8px 28px #163c3010}.board-head{padding:21px 23px 18px;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--line)}.stop-name{font-size:21px;font-weight:750;letter-spacing:-.035em;margin:0 0 5px}.direction{font-size:12px;color:var(--muted)}.destination{display:flex;align-items:center;gap:7px;background:var(--mint);color:var(--green);font-size:11px;font-weight:700;padding:8px 10px;border-radius:99px;white-space:nowrap}.destination svg{width:13px;height:13px}.departures{padding:4px 23px}.departure{display:grid;grid-template-columns:68px 1fr auto;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}.departure:last-child{border-bottom:0}.mins{font-size:23px;line-height:1;font-weight:750;letter-spacing:-.045em;font-variant-numeric:tabular-nums}.mins small{font-size:10px;letter-spacing:0;color:var(--muted);font-weight:600;margin-left:3px}.bar{height:5px;border-radius:5px;background:#edf1ee;margin-top:6px;overflow:hidden}.bar span{display:block;height:100%;border-radius:5px;background:#35a982}.dest{font-size:13px;font-weight:650}.sub{color:var(--muted);font-size:11px;margin-top:4px}.clock{font-size:12px;font-weight:650;font-variant-numeric:tabular-nums;color:#4f625c}.board-foot{padding:12px 23px;background:#fafcfb;border-top:1px solid var(--line);font-size:10px;color:var(--muted);display:flex;justify-content:space-between}.empty{height:206px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:13px;padding:20px}.empty strong{display:block;color:var(--ink);font-size:14px;margin-bottom:5px}.skeleton{height:36px;background:linear-gradient(90deg,#f1f4f2 25%,#e8eeea 50%,#f1f4f2 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;border-radius:8px;margin:17px 0}@keyframes shimmer{to{background-position:-200% 0}}.note{text-align:center;color:var(--muted);font-size:11px;margin:20px 0 0}.note a{color:var(--green);text-decoration:none}.refresh{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--green);font:inherit;font-weight:700;cursor:pointer;padding:0 0 0 5px}.refresh svg{width:12px}.refresh.spin svg{animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
     @media(max-width:640px){.shell{padding:22px 14px 36px}.topbar{margin-bottom:37px}.hero{margin-bottom:25px}.boards{grid-template-columns:1fr;gap:13px}.board-head{padding:18px 19px 16px}.departures{padding:3px 19px}.board-foot{padding:11px 19px}.departure{padding:10px 0}.mins{font-size:22px}}
     .mark{background:none;overflow:hidden}.mark img{display:block;width:34px;height:34px;border-radius:11px}
+    .departure{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:12px 0}
+    .eta-cell{min-width:0}.eta-time{font-size:20px;line-height:1;font-weight:750;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:3px 0}.eta-label,.eta-meta{display:block;color:var(--muted);font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.eta-destination{text-align:right}
     @media(max-width:640px){
       .shell{padding:10px 10px 8px}
       .topbar{margin-bottom:12px}.brand{gap:7px;font-size:12px}.mark,.mark img{width:30px;height:30px}.live{font-size:10px}
@@ -21,7 +23,8 @@
       .boards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
       .board{border-radius:15px}.board-head{display:flex;flex-direction:column;gap:5px;padding:10px 9px 8px}.stop-name{font-size:17px;margin-bottom:2px}.direction{font-size:9px;white-space:nowrap}
       .destination{font-size:9px;gap:4px;padding:4px 6px}.destination svg{width:10px;height:10px}
-      .departures{padding:0 9px}.departure{grid-template-columns:48px minmax(0,1fr);gap:5px;padding:8px 0}.departure:nth-child(n+7){display:none}
+      .departures{padding:0 9px}.departure{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:8px 0}.departure:nth-child(n+7){display:none}
+      .eta-time{font-size:14px;margin:2px 0}.eta-label,.eta-meta{font-size:7px}.eta-destination{text-align:right}
       .mins{font-size:14px;letter-spacing:-.02em}.mins small{display:block;font-size:8px;margin:3px 0 0}.bar,.sub,.clock{display:none}
       .dest{font-size:10px;line-height:1.15;overflow-wrap:anywhere}
       .board-foot{display:block;padding:7px 8px;font-size:8px;white-space:nowrap}.board-foot .updated{display:none}
@@ -40,30 +43,28 @@
     <section class="boards" aria-label="Next Luas departures">
       <article class="board" id="dawson">
         <div class="board-head"><div><h2 class="stop-name">Dawson</h2><div class="direction">Green Line · southbound</div></div><div class="destination"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 2v11m-4-4 4 4 4-4"/></svg>Out of town</div></div>
-        <div class="departures" data-state="loading"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><div class="board-foot"><span>To Stillorgan · Brides Glen</span><span class="updated">Updating…</span></div>
+        <div class="departures" data-state="loading"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><div class="board-foot"><span>Journey estimate: ~18 min</span><span class="updated">Updating…</span></div>
       </article>
       <article class="board" id="dundrum">
         <div class="board-head"><div><h2 class="stop-name">Dundrum</h2><div class="direction">Green Line · northbound</div></div><div class="destination"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 14V3m4 4L8 3 4 7"/></svg>Towards town</div></div>
-        <div class="departures" data-state="loading"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><div class="board-foot"><span>To Broombridge</span><span class="updated">Updating…</span></div>
+        <div class="departures" data-state="loading"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div><div class="board-foot"><span>Journey estimate: ~18 min</span><span class="updated">Updating…</span></div>
       </article>
     </section>
-    <p class="note">Luas forecasts via <a href="https://irishmcp.ie/mcp/luas-realtime" target="_blank" rel="noreferrer">IrishMCP</a> · refreshes every 30 seconds <button class="refresh" id="refresh" aria-label="Refresh times"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 5V2m0 3h-3M3.3 6A5 5 0 0 1 12 4l1 1M3 11v3m0-3h3m6.7-1A5 5 0 0 1 4 12l-1-1"/></svg>Refresh now</button></p>
+    <p class="note">Luas forecasts via <a href="https://irishmcp.ie/mcp/luas-realtime" target="_blank" rel="noreferrer">IrishMCP</a> · destination estimates use the <a href="https://www.transportforireland.ie/transitData/PT_Data.html" target="_blank" rel="noreferrer">TFI timetable</a> (~18 min journey; actual times can vary) · refreshes every 30 seconds <button class="refresh" id="refresh" aria-label="Refresh times"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 5V2m0 3h-3M3.3 6A5 5 0 0 1 12 4l1 1M3 11v3m0-3h3m6.7-1A5 5 0 0 1 4 12l-1-1"/></svg>Refresh now</button></p>
   </main>
 <script>
   const FEED = 'https://luas-forecasts.irishmcp.ie/mcp';
   const boards = [
-    {id:'dawson', stop:'DAW', direction:'Outbound'},
-    {id:'dundrum', stop:'DUN', direction:'Inbound'}
+    {id:'dawson', stop:'DAW', direction:'Outbound', stopName:'Dawson', destinationStop:'Dundrum', tripMins:18},
+    {id:'dundrum', stop:'DUN', direction:'Inbound', stopName:'Dundrum', destinationStop:'Dawson', tripMins:18}
   ];
   function minsFromDue(value) {
     const v=(value||'').trim().toUpperCase();
     if(v==='DUE') return 0;
     const m=v.match(/\d+/); return m ? Number(m[0]) : null;
   }
-  function timeLabel(n) {
-    if(n===0) return 'Due';
-    if(n===1) return '1 min';
-    return `${n} mins`;
+  function clockTime(minutes) {
+    return new Date(Date.now()+minutes*60000).toLocaleTimeString('en-IE',{hour:'2-digit',minute:'2-digit'});
   }
   function extractDepartures(text, direction) {
     const marker=`→ ${direction}:`;
@@ -79,10 +80,11 @@
   function render(board, items) {
     const root=document.querySelector(`#${board.id} .departures`);
     if(!items.length){root.innerHTML='<div class="empty"><div><strong>No departures available</strong>Check again shortly.</div></div>';return;}
-    const max=Math.max(1,...items.map(x=>x.mins));
-    root.innerHTML=items.map((x,i)=>`<div class="departure"><div><div class="mins">${timeLabel(x.mins)}<small>${x.mins===0?'':'away'}</small></div><div class="bar"><span style="width:${Math.max(9,100-x.mins/max*72)}%;opacity:${1-i*.14}"></span></div></div><div><div class="dest">${escapeHtml(x.destination)}</div><div class="sub">${board.id==='dawson'?'Southbound':'Northbound'} service</div></div><div class="clock">${x.due.toUpperCase()==='DUE'?'Now':`${x.mins} min`}</div></div>`).join('');
+    root.innerHTML=items.map(x=>{
+      const destinationEta=x.mins+board.tripMins;
+      return `<div class="departure"><div class="eta-cell" aria-label="Estimated arrival at ${board.stopName}"><span class="eta-label">${board.stopName} ETA</span><div class="eta-time">${clockTime(x.mins)}</div><span class="eta-meta">${x.mins===0?'Due now':`In ${x.mins}m`}</span></div><div class="eta-cell eta-destination" aria-label="Estimated arrival at ${board.destinationStop}"><span class="eta-label">${board.destinationStop} ETA*</span><div class="eta-time">${clockTime(destinationEta)}</div><span class="eta-meta">In ${destinationEta}m</span></div></div>`;
+    }).join('');
   }
-  function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
   async function loadBoard(board) {
     const res=await fetch(FEED,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},cache:'no-store',body:JSON.stringify({jsonrpc:'2.0',id:Date.now(),method:'tools/call',params:{name:'get_stop_forecast',arguments:{stop:board.stop}}})});
     if(!res.ok) throw new Error(`Forecast unavailable (${res.status})`);
