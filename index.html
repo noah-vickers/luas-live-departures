@@ -4,18 +4,36 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#073b35" />
+  <link rel="icon" href="./favicon.ico" sizes="any" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
   <title>Green Line · Live departures</title>
   <style>
     :root{color-scheme:light;--ink:#172a27;--muted:#6d7c78;--line:#e4ebe8;--green:#006b55;--mint:#eaf5ef;--paper:#f5f7f4;--white:#fff}
     *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
     .shell{max-width:980px;margin:0 auto;padding:36px 24px 48px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:44px}.brand{display:flex;align-items:center;gap:11px;font-size:14px;font-weight:750;letter-spacing:.02em}.mark{width:34px;height:34px;background:var(--green);border-radius:11px;display:grid;place-items:center;color:white}.mark svg{width:19px}.live{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:#20a477;box-shadow:0 0 0 4px #20a4771d}.hero{margin:0 auto 34px;text-align:center}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:10px;font-weight:750;color:var(--green);margin-bottom:13px}.hero h1{font-size:clamp(30px,5vw,47px);line-height:1.04;letter-spacing:-.05em;margin:0 0 11px}.hero p{margin:0;color:var(--muted);font-size:14px}.boards{display:grid;grid-template-columns:1fr 1fr;gap:16px}.board{background:var(--white);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 8px 28px #163c3010}.board-head{padding:21px 23px 18px;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--line)}.stop-name{font-size:21px;font-weight:750;letter-spacing:-.035em;margin:0 0 5px}.direction{font-size:12px;color:var(--muted)}.destination{display:flex;align-items:center;gap:7px;background:var(--mint);color:var(--green);font-size:11px;font-weight:700;padding:8px 10px;border-radius:99px;white-space:nowrap}.destination svg{width:13px;height:13px}.departures{padding:4px 23px}.departure{display:grid;grid-template-columns:68px 1fr auto;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}.departure:last-child{border-bottom:0}.mins{font-size:23px;line-height:1;font-weight:750;letter-spacing:-.045em;font-variant-numeric:tabular-nums}.mins small{font-size:10px;letter-spacing:0;color:var(--muted);font-weight:600;margin-left:3px}.bar{height:5px;border-radius:5px;background:#edf1ee;margin-top:6px;overflow:hidden}.bar span{display:block;height:100%;border-radius:5px;background:#35a982}.dest{font-size:13px;font-weight:650}.sub{color:var(--muted);font-size:11px;margin-top:4px}.clock{font-size:12px;font-weight:650;font-variant-numeric:tabular-nums;color:#4f625c}.board-foot{padding:12px 23px;background:#fafcfb;border-top:1px solid var(--line);font-size:10px;color:var(--muted);display:flex;justify-content:space-between}.empty{height:206px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:13px;padding:20px}.empty strong{display:block;color:var(--ink);font-size:14px;margin-bottom:5px}.skeleton{height:36px;background:linear-gradient(90deg,#f1f4f2 25%,#e8eeea 50%,#f1f4f2 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;border-radius:8px;margin:17px 0}@keyframes shimmer{to{background-position:-200% 0}}.note{text-align:center;color:var(--muted);font-size:11px;margin:20px 0 0}.note a{color:var(--green);text-decoration:none}.refresh{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--green);font:inherit;font-weight:700;cursor:pointer;padding:0 0 0 5px}.refresh svg{width:12px}.refresh.spin svg{animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
     @media(max-width:640px){.shell{padding:22px 14px 36px}.topbar{margin-bottom:37px}.hero{margin-bottom:25px}.boards{grid-template-columns:1fr;gap:13px}.board-head{padding:18px 19px 16px}.departures{padding:3px 19px}.board-foot{padding:11px 19px}.departure{padding:10px 0}.mins{font-size:22px}}
+    .mark{background:none;overflow:hidden}.mark img{display:block;width:34px;height:34px;border-radius:11px}
+    @media(max-width:640px){
+      .shell{padding:10px 10px 8px}
+      .topbar{margin-bottom:12px}.brand{gap:7px;font-size:12px}.mark,.mark img{width:30px;height:30px}.live{font-size:10px}
+      .hero{margin-bottom:14px}.eyebrow{font-size:9px;margin-bottom:5px}.hero h1{font-size:23px;letter-spacing:-.04em;margin-bottom:5px}.hero p{font-size:10px;line-height:1.25}
+      .boards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
+      .board{border-radius:15px}.board-head{display:flex;flex-direction:column;gap:5px;padding:10px 9px 8px}.stop-name{font-size:17px;margin-bottom:2px}.direction{font-size:9px;white-space:nowrap}
+      .destination{font-size:9px;gap:4px;padding:4px 6px}.destination svg{width:10px;height:10px}
+      .departures{padding:0 9px}.departure{grid-template-columns:48px minmax(0,1fr);gap:5px;padding:8px 0}.departure:nth-child(n+4){display:none}
+      .mins{font-size:14px;letter-spacing:-.02em}.mins small{display:block;font-size:8px;margin:3px 0 0}.bar,.sub,.clock{display:none}
+      .dest{font-size:10px;line-height:1.15;overflow-wrap:anywhere}
+      .board-foot{display:block;padding:7px 8px;font-size:8px;white-space:nowrap}.board-foot .updated{display:none}
+      .empty{height:104px;font-size:10px;padding:8px}.empty strong{font-size:11px}
+      .note{font-size:9px;line-height:1.35;margin:10px 0 0}
+    }
   </style>
 </head>
 <body>
   <main class="shell">
     <header class="topbar">
-      <div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h10l2 4v9a2 2 0 0 1-2 2h-1l2 3M7 3 5 7v9a2 2 0 0 0 2 2h1l-2 3m-1-8h14M8 7h8"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg></span>GREEN LINE</div>
+      <div class="brand"><span class="mark"><img src="./icon.svg" alt="" /></span>GREEN LINE</div>
       <div class="live"><span class="dot"></span><span id="live-label">Connecting to live times</span></div>
     </header>
     <section class="hero"><div class="eyebrow">Live departures</div><h1>Green Line departures</h1><p>Southbound from Dawson · Northbound from Dundrum</p></section>
